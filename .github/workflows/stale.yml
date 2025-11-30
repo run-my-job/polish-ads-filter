@@ -11,14 +11,17 @@ jobs:
     permissions:
       actions: write # For managing the operation state cache
       issues: write  # for actions/stale to close stale issues
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/stale@v9
         with:
-          stale-issue-message: '@MajkiIT To zgłoszenie zostało oznaczone jako nieaktualne, ponieważ nie było żadnej aktywności przez 90 dni. Usuń etykietę lub napisz komentarz, bo w przeciwnym wypadku zostanie ono zamknięte w ciągu 14 dni.'
+          stale-issue-message: '@MajkiIT To zgłoszenie zostało oznaczone jako nieaktualne,
+            ponieważ nie było żadnej aktywności przez 90 dni. Usuń etykietę lub napisz
+            komentarz, bo w przeciwnym wypadku zostanie ono zamknięte w ciągu 14 dni.'
           stale-issue-label: 'odrzucone'
           exempt-issue-labels: 'ToDo,do przemyślenia,dodać'
-          close-issue-message: 'To zgłoszenie zostało zamknięte, ponieważ minęło 14 dni odkąd została mu nadana etykieta i w tym czasie nie było żadnej aktywności.'
+          close-issue-message: 'To zgłoszenie zostało zamknięte, ponieważ minęło 14
+            dni odkąd została mu nadana etykieta i w tym czasie nie było żadnej aktywności.'
           days-before-issue-stale: 90
           days-before-issue-close: 14
           operations-per-run: 60
